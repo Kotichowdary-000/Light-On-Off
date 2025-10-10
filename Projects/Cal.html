@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 50px;
+}
+
+h2 {
+    text-decoration: underline;
+    font-size: 30px;
+    color: cornflowerblue;
+    margin-bottom: 20px;
+}
+
+#display {
+    width: 250px;
+    height: 40px;
+    font-size: 20px;
+    text-align: right;
+    margin-bottom: 20px;
+    padding-right: 10px;
+}
+
+.buttons-container {
+    display: grid;
+    grid-template-columns: repeat(4, 60px); /* 4 columns of 60px */
+    gap: 10px; /* space between buttons */
+    justify-content: center; /* center the grid */
+}
+
+button {
+    width: 60px;
+    height: 60px;
+    font-size: 20px;
+    background-color: chocolate;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d2691e; /* slightly darker on hover */
+}
+
+    </style>
+</head>
+
+<body>
+    <h2>CALCULATOR:</h2> <br>
+    <input type="text" id="display"> <br><br>
+   <!-- Number buttons -->
+<button class="number" data-num="0">0</button>
+<button class="number" data-num="1">1</button>
+<button class="number" data-num="2">2</button>
+<button class="number" data-num="3">3</button>
+<button class="number" data-num="4">4</button>
+<button class="number" data-num="5">5</button>
+<button class="number" data-num="6">6</button>
+<button class="number" data-num="7">7</button>
+<button class="number" data-num="8">8</button>
+<button class="number" data-num="9">9</button>
+<!-- continue for 3–9 -->
+
+<!-- Operator buttons -->
+<button class="operator" data-op="+">+</button>
+<button class="operator" data-op="-">-</button>
+<button class="operator" data-op="*">*</button>
+<button class="operator" data-op="/">/</button>
+
+<!-- Equals and Clear buttons -->
+<button id="Equals">=</button>
+<button id="Clear">C</button>
+
+
+
+    </div>
+    <script>
+        let display = document.getElementById('display');
+        let firstNumber = '';
+        let operator = '';
+        let waitingForSecondNumber = false;
+
+        // Handle number clicks
+        document.querySelectorAll('.number').forEach(button => {
+            button.addEventListener('click', () => {
+                if (waitingForSecondNumber) {
+                    display.value = button.dataset.num;
+                    waitingForSecondNumber = false;
+                } else {
+                    display.value += button.dataset.num;
+                }
+            });
+        });
+
+        // Handle operator clicks
+        document.querySelectorAll('.operator').forEach(button => {
+            button.addEventListener('click', () => {
+                if (firstNumber === '') {
+                    firstNumber = display.value;
+                } else if (!waitingForSecondNumber) {
+                    firstNumber = calculate();
+                }
+                operator = button.dataset.op;
+                waitingForSecondNumber = true;
+            });
+        });
+
+        // Calculate function
+        function calculate() {
+            let secondNumber = display.value;
+            let result;
+            switch (operator) {
+                case '+':
+                    result = parseFloat(firstNumber) + parseFloat(secondNumber);
+                    break;
+                case '-':
+                    result = parseFloat(firstNumber) - parseFloat(secondNumber);
+                    break;
+                case '*':
+                    result = parseFloat(firstNumber) * parseFloat(secondNumber);
+                    break;
+                case '/':
+                    result = parseFloat(firstNumber) / parseFloat(secondNumber);
+                    break;
+                default:
+                    return secondNumber;
+            }
+            display.value = result;
+            firstNumber = result;
+            waitingForSecondNumber = true;
+            return result;
+        }
+
+        // Equals and Clear
+        document.getElementById('Equals').addEventListener('click', calculate);
+        document.getElementById('Clear').addEventListener('click', () => {
+            display.value = '';
+            firstNumber = '';
+            operator = '';
+            waitingForSecondNumber = false;
+        });
+
+    </script>
+
+</body>
+
+</html>

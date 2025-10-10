@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome</title>
+</head>
+
+<body>
+    <script>
+        // ----------------  Palindrome Using methods split and join   -------------------------
+        let word = 'mom';
+        let pal = word.split("").reverse().join("");
+        if (word === pal) {
+
+            console.log(`${word} is a palindrome `);
+
+        }
+        else {
+            console.log(`${word} is a not  palindrome `);
+
+        }
+
+
+        // -------   using for loop ---------------
+        let nam = 'madam';
+        let rev = "";
+        for (let i = nam.length - 1; i >= 0; i--) {
+            rev += nam.charAt(i);
+        }
+        if (nam === rev) {
+            console.log(`${nam} is a palindrome`)
+        }
+        else {
+            console.log(`${nam} is  not a palindrome`)
+
+        }
+
+
+        //------------------ less time complexity ------------
+
+        // Example word
+        let word1 = "madam";
+        let isPalindrome = true;
+
+        // Loop to check palindrome
+        for (let i = 0; i < word1.length / 2; i++) {
+            if (word1[i] !== word1[word1.length - 1 - i]) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        if (isPalindrome) {
+            console.log(`${word1} is a palindrome`);
+        } else {
+            console.log(`${word1} is not a palindrome`);
+        }
+    </script>
+
+</body>
+
+</html>

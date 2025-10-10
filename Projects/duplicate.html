@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate</title>
+</head>
+
+<body>
+    <script>
+        let arr = [1, 2, 3, 4, 3, 2, 1];
+        let duparr = [];
+        for (let i = 0; i < arr.length; i++) {
+            let find = true;
+            for (let j = 0; j < duparr.length; j++) {
+                if (arr[i] === duparr[j]) {
+                    find = false;
+                    break;
+                }
+            }
+            if (find) {
+                duparr.push(arr[i]);
+            }
+
+        }
+
+        console.log(arr);
+        console.log(duparr);
+    </script>
+
+</body>
+
+</html>

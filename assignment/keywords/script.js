@@ -22,10 +22,11 @@ function case2() {
 */
 // -------- const keyword (ES6) --------
 // const keyword is also a block scoped we cant redassign or redeclare
-
+/*
 function case3() {
   const c = 40;
   // c=50; //  Type Error will come because we cannot reassign 
   console.log(c);
 }
 case3();
+*/
